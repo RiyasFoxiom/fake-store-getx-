@@ -1,0 +1,35 @@
+class UserResponse {
+  final int? id;
+  final String? email;
+  final String? password;
+  final String? name;
+  final String? role;
+  final String? avatar;
+
+  UserResponse({
+    this.id,
+    this.email,
+    this.password,
+    this.name,
+    this.role,
+    this.avatar,
+  });
+
+  factory UserResponse.fromJson(Map<String, dynamic> json) => UserResponse(
+    id: json["id"],
+    email: json["email"],
+    password: json["password"],
+    name: json["name"],
+    role: json["role"],
+    avatar: json["avatar"],
+  );
+
+  Map<String, dynamic> toJson() => {
+    "id": id,
+    "email": email,
+    "password": password,
+    "name": name,
+    "role": role,
+    "avatar": avatar,
+  };
+}
